@@ -1,0 +1,157 @@
+.embla-scale {
+  max-width: 35rem;
+  width: 100%;
+  --slide-height: 20rem;
+  --slide-spacing: 1rem;
+  --slide-size: 95%;
+}
+
+@media (max-width: 768px) {
+  .embla-scale {
+    --slide-height: 15rem;
+  }
+}
+
+.embla-scale__viewport {
+  overflow: hidden;
+}
+
+.embla-scale__container {
+  backface-visibility: hidden;
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+}
+
+.embla-scale__slide {
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+}
+
+.embla__slide__inner {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  height: var(--slide-height);
+  box-shadow: 0 4px 24px -6px hsl(var(--foreground) / 0.12);
+  background: hsl(var(--card));
+}
+
+.embla__slide__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+
+.embla__slide__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem;
+  padding-bottom: 1.5rem;
+  background: linear-gradient(to top, hsl(0 0% 0% / 0.65), transparent);
+}
+
+.embla__slide__title {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 4px hsl(0 0% 0% / 0.4);
+  margin: 0;
+}
+
+/* Arrows - inside the slide */
+.embla-scale__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--secondary) / 0.5);
+  backdrop-filter: blur(8px);
+  color: hsl(var(--secondary-foreground));
+  opacity: 0;
+  transition: opacity 0.25s, background 0.2s;
+}
+
+.embla__slide__inner:hover .embla-scale__btn {
+  opacity: 1;
+}
+
+.embla-scale__btn:hover {
+  background: hsl(var(--secondary) / 0.85);
+}
+
+.embla-scale__btn--prev {
+  left: 0.75rem;
+}
+
+.embla-scale__btn--prev:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.embla-scale__btn--next {
+  right: 0.75rem;
+}
+
+.embla-scale__btn--next:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Progress bar - inside the slide at the bottom */
+.embla-scale__progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: hsl(0 0% 100% / 0.2);
+  z-index: 10;
+}
+
+.embla-scale__progress-bar {
+  height: 100%;
+  background: hsl(0 0% 100% / 0.85);
+  transition: width 0.15s linear;
+}
+
+/* Dots */
+.embla-scale__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.embla-scale__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.embla-scale__dot:hover {
+  background: white;
+}
+
+.embla-scale__dot--active {
+  background: white;
+  transform: scale(1.3);
+}
